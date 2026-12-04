@@ -1,5 +1,7 @@
 package com.david.torok.finalprojectapplication
 
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
@@ -37,11 +39,20 @@ class MainActivity : AppCompatActivity() {
         val button1instance = findViewById<Button>(R.id.button1)
         button1instance.setOnClickListener(View.OnClickListener {
             textView.text = editText1.text
+
+            TextViewSzoveg.textEdigSzovege = editText1.text.toString()
+            TextViewSzoveg.textEdigSzovege2 = editText2.text.toString()
+
+            val secondActivityIntent = Intent(this, SecondActivity::class.java)
+            startActivity(secondActivityIntent)
         })
 
         val button1instance2 = findViewById<Button>(R.id.button2)
         button1instance2.setOnClickListener(View.OnClickListener {
             textView.text = editText2.text
+
+            val phoneIntent = Intent(Intent.ACTION_DIAL, Uri.parse("tel://1111111111"))
+            startActivity(phoneIntent)
         })
     }
 }
